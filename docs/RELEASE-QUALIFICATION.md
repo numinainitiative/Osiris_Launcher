@@ -1,5 +1,16 @@
 # Release qualification
 
+Beta 0.0.59 is published as latest from release-metadata commit `0b2bf2b`.
+Exactly two assets were uploaded draft-first, with GitHub sizes and SHA-256
+digests verified against the qualified local files before publication. Anonymous
+latest/manifest and archive byte-prefix checks passed; a complete anonymous ZIP
+download was not performed. Development is reopened as the sole active instance
+through its root wrapper, using its persistent Data path and 0.0.59 metadata.
+No new fatal, plugin-load or personal-path startup issues were found. Personal
+program files were read only; its tray instance was gracefully closed for tests.
+Unrelated working-tree source changes remain uncommitted and were not included
+in the release-metadata commit; the package uses the prepared program files.
+
 Beta 0.0.59 qualified on 25 December 2026 from the prepared Development program
 installation, synchronized from the explicitly authorized personal installation.
 All 12,475 pre-existing Development Data files were verified byte-for-byte before
