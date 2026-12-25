@@ -1,5 +1,26 @@
 # Release qualification
 
+Beta 0.0.59 qualified on 25 December 2026 from the prepared Development program
+installation, synchronized from the explicitly authorized personal installation.
+All 12,475 pre-existing Development Data files were verified byte-for-byte before
+runtime startup; neither profile was used as package input. Program files and
+root metadata were backed up outside Git before synchronization.
+
+Candidate: 836,388,362 bytes, SHA-256
+`4ab95aa393ad2c204d192e3092fa00aae8634bfc9dc5501c4bc7231e0014dad3`.
+CleanInstall and real 0.0.58 UpgradeTest startup passed under suffix
+`Beta_0.0.59-qualification-20261225-112545`; Data sentinel and old Stats files
+were preserved. Qualification now requires built-in Stats/Time Tracking modules
+and verifies that retired Stats/Exophase plugins do not load beside them. Ten
+remaining extension fixtures loaded. The old qualification expectation for the
+retired plugins was corrected after the first startup run.
+
+806 creator and 204 Store/session/wallet checks passed. Updater integration
+passed upgrade, forced failure rollback, two-copy retention, Data preservation
+and external junction protection. Archive privacy/checksum, matched theme DLLs,
+branding, tracking hooks and inherited update/protocol guards passed. Backup and
+test logs: Programming/Temp/release-0.0.59-backup-path.txt in the local workspace.
+
 Beta 0.0.58 is published as latest, source `8f37f4b`. Exactly two assets were
 uploaded draft-first and verified against local sizes and GitHub SHA-256 digests
 before promotion. A full anonymous application download, public manifest and

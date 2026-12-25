@@ -90,6 +90,14 @@ function Test-Startup([string]$Root, [switch]$VerifyExtensions) {
         if (Select-String -LiteralPath $log -SimpleMatch 'G:\Gaming\Apps\Osiris Launcher App' -Quiet) { throw 'Personal path leaked into startup.' }
         if ($VerifyExtensions) {
             foreach ($extension in $extensions) {
+                if ($extension[0] -in @('Stats', 'Exophase')) {
+                    # These extension fixtures stay on disk during upgrade, but
+                    # their built-in replacements must own session recording.
+                    $helper = if ($extension[0] -eq 'Stats') { 'Osiris.Stats.dll' } else { 'Osiris.TimeTracking.dll' }
+                    if (-not (Test-Path -LiteralPath (Join-Path $Root "App\$helper"))) { throw "Built-in replacement missing: $helper" }
+                    if (Select-String -LiteralPath $log -SimpleMatch "Loaded plugin: $($extension[4])," -Quiet) { throw "Retired extension loaded alongside built-in replacement: $($extension[4])" }
+                    continue
+                }
                 if (-not (Select-String -LiteralPath $log -SimpleMatch "Loaded plugin: $($extension[4]), version $($extension[1])" -Quiet)) {
                     throw "Coordinated extension did not load: $($extension[4]) $($extension[1])"
                 }
